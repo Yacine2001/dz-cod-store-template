@@ -19,6 +19,8 @@ This application targets the Supabase project with the storefront schema (`categ
 
 Add an administrator in Supabase Authentication (email/password). Public signup is not used by the dashboard. `/admin` and its dashboard layout verify the Supabase user session; `/admin/login` handles password sign-in. The admin client relies on the existing authenticated RLS CRUD policies for products, banners, shipping rates, and orders.
 
+For device uploads, create a public Supabase Storage bucket named `store-images` and configure Storage INSERT policies to permit only authorized administrators (not anonymous or ordinary users) to upload under `products/` and `banners/`. Public reads are needed for storefront images. Apply policies appropriate to your project’s admin authorization model; the client uses the signed-in user’s session and cannot bypass Storage RLS. Removing a preview only removes its URL from the form; it does not delete the stored file. Uploads are compressed in the browser before sending.
+
 The admin shipping table presents all 58 wilayas. For wilayas without a database rate yet, the editor starts at 0 DZD; save each desired fee and active setting before enabling checkout for that wilaya. The storefront only offers active rows returned from `shipping_rates`.
 
 ## Courier adapter
@@ -35,4 +37,4 @@ Set `COURIER_API_TOKEN` and `COURIER_API_URL` as server-side environment variabl
 
 ## Notes
 
-Images are external URLs stored in product color variants and banner records. The original schema does not include a customer reviews table, so the storefront shows an honest empty-state review block until one is added. Ratings, favorites, and cart contents are not persisted across sessions. Confirm courier endpoint and pricing before live fulfillment.
+Images can be external URLs or public Storage URLs stored in product color variants and banner records. The original schema does not include a customer reviews table, so the storefront shows an honest empty-state review block until one is added. Ratings, favorites, and cart contents are not persisted across sessions. Confirm courier endpoint and pricing before live fulfillment.
