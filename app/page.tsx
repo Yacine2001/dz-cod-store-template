@@ -248,13 +248,13 @@ export default function Storefront() {
     <main dir={rtl ? 'rtl' : 'ltr'} className="min-h-screen bg-paper pb-[76px] text-ink md:pb-0">
       <div className="bg-ink px-3 py-2 text-center text-[10px] font-medium tracking-[.07em] text-[#F7F2EA] sm:text-[11px]">{t.announcement}</div>
       <header className="sticky top-0 z-30 border-b border-[#EDE9E2] bg-paper/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-[64px] max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:h-[76px] lg:px-12">
-          <div className="flex items-center gap-3 lg:hidden"><button onClick={() => setMobileMenu(true)} className="p-1.5" aria-label="Menu"><Menu size={20} strokeWidth={1.7} /></button></div>
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-3 sm:h-16 sm:px-8 lg:h-[76px] lg:px-12">
+          <div className="flex shrink-0 items-center lg:hidden"><button onClick={() => setMobileMenu(true)} className="p-1.5" aria-label="Menu"><Menu size={20} strokeWidth={1.7} /></button></div>
           <nav className="hidden items-center gap-7 text-[11px] font-medium uppercase tracking-[.13em] text-[#615D56] lg:flex"><a href="#shop" className="hover:text-sand">{t.shop}</a><a href="#categories" className="hover:text-sand">{categoryFilters[1]?.[lang] ?? t.shop}</a><a href="#categories" className="hover:text-sand">{categoryFilters[2]?.[lang] ?? t.shop}</a></nav>
-          <button type="button" onClick={() => { setCategory('all'); setColorFilter(null); setQuery(''); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="absolute start-1/2 -translate-x-1/2 text-center" aria-label="DAR home">
-            <span className="block font-serif text-[27px] font-bold leading-none tracking-[.18em]">DAR<span className="text-sand">.</span></span><span className="mt-1 hidden text-[8px] font-medium tracking-[.25em] text-[#878078] sm:block">{t.welcome}</span>
+          <button type="button" onClick={() => { setCategory('all'); setColorFilter(null); setQuery(''); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="min-w-0 flex-1 truncate text-start lg:text-center" aria-label="DAR home">
+            <span className="block truncate font-serif text-base font-bold leading-none tracking-[.18em] sm:text-xl">DAR<span className="text-sand">.</span></span><span className="mt-1 hidden text-[8px] font-medium tracking-[.25em] text-[#878078] sm:block">{t.welcome}</span>
           </button>
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <button type="button" onClick={() => setSearchOpen((v) => !v)} className="flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-[#F0EDE7]" aria-label={t.search}><Search size={18} strokeWidth={1.7} /></button>
             <div className="hidden h-5 w-px bg-[#E3DED5] sm:block" />
             <div className="flex items-center rounded-full border border-[#E4DFD7] p-0.5 text-[10px] font-semibold">
@@ -264,7 +264,7 @@ export default function Storefront() {
             <button type="button" onClick={() => setDrawer('cart')} className="relative flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-[#F0EDE7]" aria-label={t.cart}><ShoppingBag size={18} strokeWidth={1.7} />{cartCount > 0 && <span className="absolute -end-0.5 -top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-sand px-1 text-[9px] font-bold text-white">{cartCount}</span>}</button>
           </div>
         </div>
-        {searchOpen && <div className="mx-auto flex max-w-3xl items-center gap-2 px-4 pb-3"><Search size={17} className="shrink-0 text-[#8D877E]" /><input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.search} className="w-full border-b border-[#D8D0C4] bg-transparent py-2 text-sm" /><button onClick={() => { setSearchOpen(false); setQuery(''); }} aria-label={t.close}><X size={17} /></button></div>}
+        {searchOpen && <div className="mx-auto flex w-full max-w-3xl items-center gap-2 px-3 pb-3 sm:px-4"><Search size={17} className="shrink-0 text-[#8D877E]" /><input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.search} className="min-w-0 flex-1 border-b border-[#D8D0C4] bg-transparent py-2 text-sm" /><button onClick={() => { setSearchOpen(false); setQuery(''); }} aria-label={t.close}><X size={17} /></button></div>}
       </header>
       {storeError && <div className="mx-auto mt-3 max-w-[1440px] px-4 sm:px-8 lg:px-12"><p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[11px] text-amber-900">{storeError}</p></div>}
 
